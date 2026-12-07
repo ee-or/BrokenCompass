@@ -21,7 +21,7 @@ datablock StaticShapeData(dsFlameEffect)
 function dnTest::onAdd(%this, %obj){ 
    parent::onAdd(%this,%obj);
 
-   if(!Game.startFlagCheck){
+   if(!Game.startFlagCheck && (Game.class $= "LCTFGame" || Game.class $= "CTFGame")){
       schedule(512, 0, "carrierFlagCheck");
       Game.startFlagCheck =1;
       if(Game.class $= "LCTFGame"){
@@ -43,7 +43,7 @@ function dnTest::onRemove(%this, %obj){
 function dnTestSnow::onAdd(%this, %obj){ 
    parent::onAdd(%this,%obj);
 
-   if(!Game.startFlagCheck){
+   if(!Game.startFlagCheck && (Game.class $= "LCTFGame" || Game.class $= "CTFGame")){
       schedule(512, 0, "carrierFlagCheck");
       Game.startFlagCheck =1;
       if(Game.class $= "LCTFGame"){
@@ -255,7 +255,7 @@ datablock ParticleData(SnowDustParticle) {
    gravityCoefficient = "0";
    inheritedVelFactor = "0";
    constantAcceleration = "0";
-   lifetimeMS = "4000";
+   lifetimeMS = "2500";
    lifetimeVarianceMS = "200";
    spinSpeed = "1";
    spinRandomMin = "0";
@@ -271,8 +271,8 @@ datablock ParticleData(SnowDustParticle) {
    sizes[2] = "150";
    sizes[3] = "150";
    times[0] = "0.1";
-   times[1] = "0.2"; 
-   times[2] = "0.75";
+   times[1] = "0.5"; 
+   times[2] = "0.95";
    times[3] = "1";
 };
 
